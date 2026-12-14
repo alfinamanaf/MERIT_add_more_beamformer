@@ -1,8 +1,21 @@
-﻿# Changelog
+# Changelog
 Notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+
+## [1.1.1] - 2026-12-14
+
+### Added
+
+- `umbmid_stats.m`: paired significance tests of the UM-BMID results (exact
+  McNemar test of hit rates, Wilcoxon signed-rank test of localisation
+  errors, 95% Wilson confidence intervals), base MATLAB only, writing
+  `results/umbmid_stats.csv`.
+
+### Changed
+
+- Article title updated in README, CHANGELOG and Zenodo metadata.
 
 ## [1.1.0] - 2026-12-14
 

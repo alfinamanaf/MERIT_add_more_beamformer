@@ -1,11 +1,13 @@
 # MERIT with coherence-weighted and nonlinear beamformers (fork)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25193787.svg)](https://doi.org/10.5281/zenodo.25193787)
+
 This repository is a fork of [MERIT](https://github.com/EMFMed/MERIT)
 (Apache License 2.0). It contains the code that accompanies the article
 
-> M. A. Amanaf and N. A. Zen, "Coherence-weighted and nonlinear beamformers
-> for radar-based microwave breast imaging: A review and benchmark on
-> experimental phantom data" (submitted).
+> M. A. Amanaf and N. A. Zen, "Clutter-limited tumour localisation in
+> radar-based microwave breast imaging: a reproducible benchmark of
+> coherence-weighted and nonlinear beamformers" (submitted).
 
 ## What this fork adds
 
@@ -38,6 +40,9 @@ Statistics and Machine Learning Toolbox; the other scripts need base MATLAB only
    Then run `umbmid_evaluate` twice: once as is (adipose-referenced) and once
    after setting `subtract_fib = true` in the workspace (tumour-isolated).
    Per-scan and summary CSV files are written to `results/`.
+   Then run `umbmid_stats` for the paired significance tests (exact McNemar,
+   Wilcoxon signed-rank, 95% Wilson intervals; base MATLAB only), which
+   writes `results/umbmid_stats.csv`.
 3. **Figures.** Run `paper_figures.m`; the figures are written to
    `results/figures/`. `umbmid_show_images.m` shows the reconstructed images
    of every beamformer.
@@ -47,7 +52,9 @@ The CSV files in `results/` are the exact numbers reported in the article.
 ## How to cite
 
 Please cite the article above and the original MERIT paper (see below).
-The archived version of this code has a DOI on Zenodo; see `CITATION.cff`.
+This code is archived on Zenodo. All versions (always resolves to the
+latest): <https://doi.org/10.5281/zenodo.25193787>. Each release also has
+its own version DOI, listed on that page.
 
 ---
 

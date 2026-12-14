@@ -7,7 +7,7 @@ function [smr] = SMR(img, points, varargin),
       loc = points(mx, :);
   end
 
-  [f(1), f(2), f(3)] = merit.metrics.FWHM(img, points, varargin{:});
+  [f(1), f(2), f(3)] = merit.metric.FWHM(img, points, varargin{:});
   tumour = sum(((points - loc)./f).^2, 2) <= 1;
 
   smr = 10*log10(max(img(tumour))./mean(img));

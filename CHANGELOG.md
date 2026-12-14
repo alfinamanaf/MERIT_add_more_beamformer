@@ -1,8 +1,34 @@
-# Changelog
+﻿# Changelog
 Notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+
+## [1.1.0] - 2026-12-14
+
+Fork by M. A. Amanaf and N. A. Zen (Telkom University) accompanying the
+article "Coherence-weighted and nonlinear beamformers for radar-based
+microwave breast imaging: A review and benchmark on experimental phantom
+data". See NOTICE for the relation to the original MERIT.
+
+### Added
+
+- Beamformers: `pDAS(p)` (p-th root DAS), `PCF_DAS(gamma)` (phasor
+  coherence factor), `CF_DMAS` (DMAS weighted by a bounded coherence
+  factor), `MV` (Capon / ESMV, experimental).
+- `merit.beamformer.coherence_factor` helper.
+- Test `+merit/+test/+from_list/+beamform/test_new_beamformers.m`.
+- Script `compare_beamformers.m` (R2020b-compatible) writing to `results/`.
+- `umbmid_evaluate.m`: `subtract_fib = true` evaluates tumour scans minus
+  their fibroglandular reference (oracle upper bound), tag `_fib` (2026-12-06).
+- `paper_figures.m`: English figures for the paper in `results/figures/`
+  (geometry, BRIGID, UM-BMID raw/isolated, error box plots) and detection AUC
+  (`results/umbmid_three_adi_auc.csv`) (2026-12-06).
+
+### Fixed
+
+- `SCR.m` and `SMR.m` called `merit.metrics.FWHM`; the namespace is
+  `merit.metric`.
 
 ## [1.0.1] - 2024-08-20
 

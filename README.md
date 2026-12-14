@@ -1,3 +1,56 @@
+# MERIT with coherence-weighted and nonlinear beamformers (fork)
+
+This repository is a fork of [MERIT](https://github.com/EMFMed/MERIT)
+(Apache License 2.0). It contains the code that accompanies the article
+
+> M. A. Amanaf and N. A. Zen, "Coherence-weighted and nonlinear beamformers
+> for radar-based microwave breast imaging: A review and benchmark on
+> experimental phantom data" (submitted).
+
+## What this fork adds
+
+| Addition | File(s) |
+|---|---|
+| p-th root delay-and-sum, `pDAS(p)` | `+merit/+beamformer/pDAS.m` |
+| Phasor-coherence-factor DAS, `PCF_DAS(gamma)` | `+merit/+beamformer/PCF_DAS.m` |
+| Coherence-factor-weighted DMAS, `CF_DMAS` | `+merit/+beamformer/CF_DMAS.m` |
+| Minimum variance (Capon / ESMV), `MV` (experimental) | `+merit/+beamformer/MV.m` |
+| Coherence factor helper | `+merit/+beamformer/coherence_factor.m` |
+| Interface to the UM-BMID dataset (download, load, scan geometry) | `+umbmid/` |
+| Unit test for the new beamformers | `+merit/+test/+from_list/+beamform/test_new_beamformers.m` |
+| Fix: `SCR.m` and `SMR.m` called the wrong namespace (`merit.metrics`) | `+merit/+metric/` |
+
+The new beamformers plug into `merit.beamform` exactly like the original
+ones, e.g. `merit.beamform(signals, frequencies, points, delays, merit.beamformer.PCF_DAS(1))`.
+
+## Reproducing the results of the article
+
+Tested with MATLAB R2020b. `paper_figures.m` uses `boxplot` from the
+Statistics and Machine Learning Toolbox; the other scripts need base MATLAB only.
+
+1. **Multistatic phantom data (BRIGID example data shipped with MERIT).**
+   Run `compare_beamformers.m`. It writes image slices and the SCR, SMR,
+   FWHM and run-time table to `results/compare_B0_P3.*`.
+2. **UM-BMID (200 monostatic scans with known tumour positions).**
+   Run `umbmid.download('three')` once. It fetches the Gen-3 dataset from the
+   public UM-BMID data folder (<https://github.com/UManitoba-BMS/UM-BMID>)
+   into `../um_bmid/datasets`; the data are not redistributed here.
+   Then run `umbmid_evaluate` twice: once as is (adipose-referenced) and once
+   after setting `subtract_fib = true` in the workspace (tumour-isolated).
+   Per-scan and summary CSV files are written to `results/`.
+3. **Figures.** Run `paper_figures.m`; the figures are written to
+   `results/figures/`. `umbmid_show_images.m` shows the reconstructed images
+   of every beamformer.
+
+The CSV files in `results/` are the exact numbers reported in the article.
+
+## How to cite
+
+Please cite the article above and the original MERIT paper (see below).
+The archived version of this code has a DOI on Zenodo; see `CITATION.cff`.
+
+---
+
 # Microwave Radar-based Imaging Toolbox: Efficient Reconstruction Software
 
 MERIT provides free software algorithms for Delay-and-Sum reconstruction of

@@ -1,0 +1,20 @@
+MERIT - Microwave Radar-based Imaging Toolbox
+Original work: https://github.com/EMFMed/MERIT
+Copyright the original MERIT authors (D. O'Loughlin, M. A. Elahi, E. Porter,
+et al.). Licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+This fork (version 1.1.0) was modified by Muntaqo Alfin Amanaf and
+Nur Afifah Zen, Telecommunication Engineering Study Program, Telkom University,
+Purwokerto, Indonesia, 2026. Modifications:
+  - new beamformers in +merit/+beamformer: pDAS, PCF_DAS, CF_DMAS, MV and the
+    coherence_factor helper;
+  - new package +umbmid (download, load and geometry of the UM-BMID dataset);
+  - fixed namespace in +merit/+metric/SCR.m and SMR.m;
+  - new scripts compare_beamformers.m, umbmid_evaluate.m,
+    umbmid_show_images.m and paper_figures.m, and their results in results/;
+  - README.md and CHANGELOG.md updated; CITATION.cff and .zenodo.json added.
+All other files are unchanged from the original MERIT.
+
+The UM-BMID dataset is not included. It is published by T. Reimer,
+J. Krenkevich and S. Pistorius (EuCAP 2020, doi:10.23919/EuCAP48036.2020.9135659)
+and is downloaded from its original source by +umbmid/download.m.
